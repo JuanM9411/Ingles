@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Lab · Grade 8 · Sede Palacio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0F1117;
+  --surface:  #181C27;
+  --surface2: #1F2437;
+  --border:   rgba(255,255,255,0.07);
+  --accent:   #00D4AA;
+  --accent2:  #FF6B6B;
+  --accent3:  #FFD166;
+  --accent4:  #A78BFA;
+  --text:     #E8ECF4;
+  --muted:    #6B7280;
+  --good:     #10B981;
+  --bad:      #EF4444;
+  --font-head:'Playfair Display', serif;
+  --font-body:'DM Sans', sans-serif;
+  --r: 16px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* === NOISE TEXTURE === */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:0; opacity:0.4;
+}
+
+/* === HEADER === */
+header {
+  position: relative;
+  background: linear-gradient(135deg, #0F1117 0%, #1a1040 50%, #0F1117 100%);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.header-glow {
+  position:absolute;
+  width:600px; height:300px;
+  background: radial-gradient(ellipse, rgba(0,212,170,0.12) 0%, transparent 70%);
+  top:-100px; left:50%;
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+
+.header-inner {
+  position:relative; z-index:2;
+  max-width:1280px; margin:0 auto;
+  padding: 28px 32px 0;
+  display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px;
+}
+
+.brand { display:flex; align-items:center; gap:16px; }
+
+.brand-icon {
+  width:56px; height:56px;
+  background: linear-gradient(135deg, var(--accent), #00a884);
+  border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.6rem;
+  box-shadow: 0 0 30px rgba(0,212,170,0.35);
+}
+
+.brand-text h1 {
+  font-family: var(--font-head);
+  font-size:1.9rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent4));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1;
+}
+
+.brand-text p {
+  color: var(--muted);
+  font-size:0.8rem;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-top:4px;
+}
+
+.xp-bar-wrap {
+  display:flex; align-items:center; gap:12px;
+  background: var(--surface2);
+  border:1px solid var(--border);
+  border-radius:12px; padding:10px 16px;
+}
+
+.xp-label { font-size:0.75rem; color:var(--muted); font-weight:600; white-space:nowrap; }
+.xp-track {
+  width:140px; height:8px;
+  background:rgba(255,255,255,0.08); border-radius:10px; overflow:hidden;
+}
+.xp-fill {
+  height:100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent4));
+  border-radius:10px;
+  transition: width 0.6s cubic-bezier(.4,0,.2,1);
+  width:0%;
+}
+.xp-num { font-size:0.8rem; font-weight:700; color:var(--accent); white-space:nowrap; }
+
+/* === NAV === */
+nav {
+  max-width:1280px; margin:0 auto;
+  padding: 20px 32px 0;
+  display:flex; gap:4px; overflow-x:auto; scrollbar-width:none;
+  position:relative; z-index:2;
+}
+nav::-webkit-scrollbar { display:none; }
+
+.nav-btn {
+  font-family: var(--font-body);
+  font-size:0.82rem;
+  font-weight:600;
+  padding:9px 18px;
+  background:transparent;
+  color:var(--muted);
+  border:1px solid transparent;
+  border-bottom:none;
+  border-radius:10px 10px 0 0;
+  cursor:pointer;
+  transition:all 0.2s;
+  white-space:nowrap;
+  letter-spacing:0.3px;
+}
+.nav-btn:hover { color:var(--text); background:rgba(255,255,255,0.05); }
+.nav-btn.active {
+  color:var(--accent);
+  background:var(--surface);
+  border-color:var(--border);
+  border-bottom-color:var(--surface);
+}
+
+/* === MAIN === */
+main {
+  max-width:1280px; margin:0 auto;
+  padding:32px 32px 80px;
+  position:relative; z-index:1;
+}
+
+.section { display:none; }
+.section.active {
+  display:block;
+  animation: slideUp 0.35s cubic-bezier(.4,0,.2,1);
+}
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* === GRID LAYOUTS === */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+@media(max-width:900px) { .grid-2,.grid-3 { grid-template-columns:1fr; } }
+@media(max-width:640px) { main { padding:20px 16px 80px; } nav { padding:16px 16px 0; } .header-inner { padding:20px 16px 0; } }
+
+/* === CARDS === */
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:24px;
+  margin-bottom:20px;
+}
+
+.card-accent { border-top:3px solid var(--accent); }
+.card-accent2 { border-top:3px solid var(--accent2); }
+.card-accent3 { border-top:3px solid var(--accent3); }
+.card-accent4 { border-top:3px solid var(--accent4); }
+
+.card-head {
+  font-family:var(--font-head);
+  font-size:1.25rem;
+  color:var(--text);
+  margin-bottom:16px;
+  display:flex; align-items:center; gap:10px;
+}
+
+.pill {
+  font-family:var(--font-body);
+  font-size:0.65rem;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  padding:3px 10px;
+  border-radius:20px;
+  background:rgba(0,212,170,0.15);
+  color:var(--accent);
+  border:1px solid rgba(0,212,170,0.3);
+}
+.pill.p2 { background:rgba(255,107,107,0.15); color:var(--accent2); border-color:rgba(255,107,107,0.3); }
+.pill.p3 { background:rgba(255,209,102,0.15); color:var(--accent3); border-color:rgba(255,209,102,0.3); }
+.pill.p4 { background:rgba(167,139,250,0.15); color:var(--accent4); border-color:rgba(167,139,250,0.3); }
+
+/* === SECTION TITLE === */
+.sec-title {
+  font-family:var(--font-head);
+  font-size:2rem;
+  margin-bottom:8px;
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.sec-sub {
+  color:var(--muted); font-size:0.9rem; font-weight:400;
+  margin-bottom:28px; line-height:1.6;
+}
+
+/* === THEORY BOX === */
+.theory {
+  background: linear-gradient(135deg, rgba(0,212,170,0.06), rgba(167,139,250,0.06));
+  border:1px solid rgba(0,212,170,0.2);
+  border-radius:var(--r);
+  padding:20px 24px;
+  margin-bottom:20px;
+}
+.theory h3 {
+  font-family:var(--font-head);
+  font-size:1.05rem;
+  color:var(--accent);
+  margin-bottom:10px;
+}
+.theory p { font-size:0.9rem; color:#b0b8cc; line-height:1.75; margin-bottom:8px; }
+.theory p:last-child { margin-bottom:0; }
+.theory strong { color:var(--text); }
+
+.notebook-cue {
+  background:rgba(255,209,102,0.08);
+  border-left:3px solid var(--accent3);
+  border-radius:0 10px 10px 0;
+  padding:12px 16px;
+  margin-top:14px;
+  font-size:0.85rem;
+  color:#c0a860;
+  line-height:1.6;
+}
+.notebook-cue strong { color:var(--accent3); }
+
+/* === ADJ TABLE === */
+.adj-table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+.adj-table th {
+  background:rgba(0,212,170,0.12);
+  color:var(--accent);
+  padding:10px 14px;
+  text-align:left;
+  font-weight:700;
+  letter-spacing:0.5px;
+  font-size:0.75rem;
+  text-transform:uppercase;
+}
+.adj-table th:first-child { border-radius:8px 0 0 8px; }
+.adj-table th:last-child  { border-radius:0 8px 8px 0; }
+.adj-table td { padding:10px 14px; border-bottom:1px solid var(--border); }
+.adj-table tr:last-child td { border:none; }
+.adj-table tr:hover td { background:rgba(255,255,255,0.03); }
+.td-base { font-weight:700; color:var(--accent4); }
+.td-comp { color:var(--accent); }
+.td-sup  { color:var(--accent3); }
+.td-es   { color:var(--muted); }
+
+/* === SENTENCE BUILDER === */
+.builder-area {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:20px;
+  margin-bottom:16px;
+}
+.builder-slots {
+  display:flex; flex-wrap:wrap; gap:10px; align-items:center; min-height:56px;
+  margin-bottom:16px;
+}
+.slot-block {
+  padding:8px 16px;
+  border-radius:8px;
+  font-weight:600; font-size:0.9rem;
+  cursor:pointer; transition:all 0.2s;
+  border:2px solid transparent;
+  user-select:none;
+}
+.slot-block.subject  { background:rgba(0,212,170,0.12); color:var(--accent); border-color:rgba(0,212,170,0.25); }
+.slot-block.verb     { background:rgba(167,139,250,0.12); color:var(--accent4); border-color:rgba(167,139,250,0.25); }
+.slot-block.adj      { background:rgba(255,107,107,0.12); color:var(--accent2); border-color:rgba(255,107,107,0.25); }
+.slot-block.noun     { background:rgba(255,209,102,0.12); color:var(--accent3); border-color:rgba(255,209,102,0.25); }
+.slot-block.adv      { background:rgba(99,202,255,0.12); color:#63CAFF; border-color:rgba(99,202,255,0.25); }
+.slot-block:hover    { transform:translateY(-2px); filter:brightness(1.2); }
+.slot-block.placed   { opacity:0.35; cursor:default; transform:none; }
+.slot-block.in-sent  { box-shadow:0 0 0 2px rgba(255,255,255,0.2); }
+
+.word-bank {
+  display:flex; flex-wrap:wrap; gap:8px;
+  padding:14px;
+  background:rgba(255,255,255,0.03);
+  border-radius:10px;
+  min-height:52px;
+  border:1px dashed rgba(255,255,255,0.1);
+}
+.sentence-display {
+  min-height:44px;
+  padding:10px 16px;
+  background:rgba(0,0,0,0.25);
+  border-radius:10px;
+  border:1px solid var(--border);
+  font-size:1rem; font-weight:500;
+  color:var(--text);
+  letter-spacing:0.3px;
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px;
+  margin-bottom:12px;
+}
+.sentence-word {
+  padding:4px 10px;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.sentence-word:hover { opacity:0.7; }
+
+.builder-actions { display:flex; gap:10px; flex-wrap:wrap; }
+
+/* === WRITING PADS === */
+.write-pad {
+  width:100%;
+  background:rgba(0,0,0,0.25);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  font-family:var(--font-body);
+  font-size:0.95rem;
+  color:var(--text);
+  resize:vertical;
+  min-height:100px;
+  outline:none;
+  transition:border-color 0.2s;
+  line-height:1.7;
+}
+.write-pad:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,212,170,0.1); }
+.write-pad::placeholder { color:rgba(255,255,255,0.2); }
+
+.input-line {
+  width:100%;
+  background:rgba(0,0,0,0.25);
+  border:none;
+  border-bottom:1.5px solid rgba(255,255,255,0.12);
+  padding:10px 4px;
+  font-family:var(--font-body);
+  font-size:0.95rem;
+  color:var(--text);
+  outline:none;
+  transition:border-color 0.2s;
+}
+.input-line:focus { border-bottom-color:var(--accent); }
+.input-line::placeholder { color:rgba(255,255,255,0.18); }
+
+.write-label {
+  font-size:0.75rem;
+  font-weight:700;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:6px;
+  display:block;
+}
+
+/* === FEEDBACK === */
+.feedback-box {
+  padding:12px 16px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:0.9rem;
+  margin-top:10px;
+  display:none;
+  animation:slideUp 0.3s ease;
+}
+.feedback-box.show { display:block; }
+.feedback-ok  { background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); color:#6EE7B7; }
+.feedback-err { background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.3); color:#FCA5A5; }
+.feedback-warn{ background:rgba(255,209,102,0.12); border:1px solid rgba(255,209,102,0.3); color:var(--accent3); }
+
+/* === BUTTONS === */
+.btn {
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:0.85rem;
+  padding:9px 20px;
+  border:none;
+  border-radius:9px;
+  cursor:pointer;
+  transition:all 0.2s;
+  letter-spacing:0.3px;
+}
+.btn-g  { background:linear-gradient(135deg, var(--accent), #00a884); color:#0F1117; }
+.btn-r  { background:linear-gradient(135deg, var(--accent2), #e05555); color:white; }
+.btn-y  { background:linear-gradient(135deg, var(--accent3), #e8b84b); color:#0F1117; }
+.btn-p  { background:linear-gradient(135deg, var(--accent4), #7C3AED); color:white; }
+.btn-ghost { background:transparent; border:1px solid var(--border); color:var(--muted); }
+.btn:hover { filter:brightness(1.12); transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.3); }
+
+/* === ADJ CARDS === */
+.adj-card {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.25s;
+  position:relative;
+  overflow:hidden;
+}
+.adj-card::before {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, transparent 60%, rgba(0,212,170,0.06));
+  opacity:0; transition:opacity 0.3s;
+}
+.adj-card:hover { transform:translateY(-4px); border-color:var(--accent); }
+.adj-card:hover::before { opacity:1; }
+.adj-emoji { font-size:2.2rem; margin-bottom:8px; }
+.adj-word  { font-weight:700; color:var(--text); font-size:1rem; margin-bottom:2px; }
+.adj-es    { font-size:0.78rem; color:var(--muted); }
+.adj-ex    { font-size:0.75rem; color:rgba(0,212,170,0.7); margin-top:6px; font-style:italic; }
+
+/* === COMPARATIVES ROW === */
+.comp-row {
+  display:flex; align-items:center; gap:0;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  margin-bottom:10px;
+  transition:all 0.2s;
+}
+.comp-row:hover { border-color:rgba(255,255,255,0.15); }
+.comp-cell {
+  flex:1; padding:12px 14px;
+  border-right:1px solid var(--border);
+  font-size:0.88rem;
+}
+.comp-cell:last-child { border-right:none; }
+.comp-cell .tag {
+  font-size:0.65rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:1px; margin-bottom:4px;
+}
+.comp-cell .val { font-weight:700; }
+.cc-pos .tag { color:var(--accent4); }
+.cc-pos .val { color:var(--accent4); }
+.cc-com .tag { color:var(--accent); }
+.cc-com .val { color:var(--accent); }
+.cc-sup .tag { color:var(--accent3); }
+.cc-sup .val { color:var(--accent3); }
+.cc-es  .tag { color:var(--muted); }
+.cc-es  .val { color:#8899bb; }
+
+/* === QUIZ === */
+.quiz-header {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:20px; flex-wrap:wrap; gap:12px;
+}
+.quiz-counter { font-size:0.8rem; color:var(--muted); font-weight:600; }
+.quiz-points  { font-family:var(--font-head); font-size:1.3rem; color:var(--accent); }
+.quiz-progress { height:4px; background:rgba(255,255,255,0.08); border-radius:2px; margin-bottom:24px; overflow:hidden; }
+.quiz-prog-fill { height:100%; background:linear-gradient(90deg, var(--accent), var(--accent4)); border-radius:2px; transition:width 0.5s; }
+
+.quiz-q-text {
+  font-family:var(--font-head);
+  font-size:1.3rem;
+  color:var(--text);
+  line-height:1.5;
+  margin-bottom:20px;
+  padding:18px 20px;
+  background:rgba(0,0,0,0.2);
+  border-radius:12px;
+  border-left:4px solid var(--accent4);
+}
+.quiz-opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+.quiz-opt {
+  padding:13px 16px;
+  background:var(--surface2);
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  cursor:pointer;
+  font-family:var(--font-body);
+  font-weight:500;
+  font-size:0.92rem;
+  color:var(--text);
+  transition:all 0.2s;
+  text-align:left;
+}
+.quiz-opt:hover { border-color:var(--accent4); background:rgba(167,139,250,0.08); }
+.quiz-opt.correct { background:rgba(16,185,129,0.12); border-color:var(--good); color:#6EE7B7; }
+.quiz-opt.wrong   { background:rgba(239,68,68,0.1); border-color:var(--bad); color:#FCA5A5; }
+@media(max-width:520px) { .quiz-opts { grid-template-columns:1fr; } }
+
+/* === OPEN WRITING (AI CHECK) === */
+.ai-check-wrap { position:relative; }
+.char-count { position:absolute; bottom:10px; right:12px; font-size:0.72rem; color:var(--muted); }
+
+.ai-result {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  margin-top:14px;
+  display:none;
+  animation:slideUp 0.3s ease;
+}
+.ai-result.show { display:block; }
+.ai-result-title { font-weight:700; color:var(--accent); margin-bottom:10px; font-size:0.9rem; }
+.ai-result-text  { font-size:0.88rem; color:#b0b8cc; line-height:1.75; }
+.ai-loading { text-align:center; padding:20px; color:var(--muted); font-size:0.9rem; }
+.spinner {
+  display:inline-block; width:20px; height:20px;
+  border:2px solid var(--border);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  animation:spin 0.8s linear infinite;
+  margin-right:8px; vertical-align:middle;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* === PARAGRAPH TASK === */
+.paragraph-frame {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+}
+.pf-head {
+  padding:14px 20px;
+  background:rgba(0,212,170,0.08);
+  border-bottom:1px solid var(--border);
+  font-weight:700; font-size:0.85rem;
+  color:var(--accent);
+  display:flex; align-items:center; gap:8px;
+}
+.pf-body { padding:20px; }
+.pf-hint {
+  font-size:0.82rem; color:var(--muted);
+  margin-bottom:12px; line-height:1.6;
+}
+.fill-blank {
+  display:inline-block;
+  border-bottom:1.5px solid rgba(0,212,170,0.5);
+  min-width:80px;
+  background:transparent;
+  color:var(--accent);
+  font-family:var(--font-body);
+  font-size:0.92rem;
+  font-weight:600;
+  padding:2px 6px;
+  outline:none;
+  transition:border-color 0.2s;
+}
+.fill-blank:focus { border-bottom-color:var(--accent); background:rgba(0,212,170,0.06); border-radius:4px; }
+
+.para-text {
+  font-size:0.92rem; line-height:2.2; color:#c0c8dc;
+}
+
+/* === SCORE BADGE === */
+.score-ring {
+  width:90px; height:90px;
+  border-radius:50%;
+  background:conic-gradient(var(--accent) var(--p, 0%), rgba(255,255,255,0.06) 0%);
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+  flex-shrink:0;
+}
+.score-ring::before {
+  content:'';
+  position:absolute; inset:8px;
+  background:var(--surface);
+  border-radius:50%;
+}
+.score-num {
+  position:relative; z-index:1;
+  font-family:var(--font-head);
+  font-size:1.3rem;
+  color:var(--accent);
+}
+
+/* === TOOLTIP === */
+.tip {
+  position:fixed;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:8px 14px;
+  border-radius:10px;
+  font-size:0.8rem; font-weight:500;
+  pointer-events:none;
+  z-index:9999;
+  display:none;
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);
+  max-width:220px;
+  line-height:1.5;
+}
+
+/* === RESPONSIVE === */
+@media(max-width:640px) {
+  .grid-2, .grid-3 { grid-template-columns:1fr; }
+  .comp-row { flex-direction:column; }
+  .comp-cell { border-right:none; border-bottom:1px solid var(--border); }
+  .comp-cell:last-child { border-bottom:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="tip" id="tip"></div>
+
+<header>
+  <div class="header-glow"></div>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🧠</div>
+      <div class="brand-text">
+        <h1>English Lab</h1>
+        <p>Grade 8 · Sede Palacio · I.E. San Antonio</p>
+      </div>
+    </div>
+    <div class="xp-bar-wrap">
+      <span class="xp-label">XP</span>
+      <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+      <span class="xp-num" id="xpNum">0 / 100</span>
+    </div>
+  </div>
+  <nav>
+    <button class="nav-btn active" onclick="goTab('adjectives',this)">🎨 Adjectives</button>
+    <button class="nav-btn" onclick="goTab('comparatives',this)">📊 Comparatives</button>
+    <button class="nav-btn" onclick="goTab('builder',this)">🔨 Sentence Builder</button>
+    <button class="nav-btn" onclick="goTab('writing',this)">✍️ Writing Lab</button>
+    <button class="nav-btn" onclick="goTab('paragraph',this)">📝 Paragraph Task</button>
+    <button class="nav-btn" onclick="goTab('quiz',this)">🏆 Challenge</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- =========== ADJECTIVES =========== -->
+<div class="section active" id="adjectives">
+  <div class="sec-title">🎨 Adjectives <span class="pill">ADJETIVOS</span></div>
+  <p class="sec-sub">Los adjetivos describen personas, lugares y cosas. En inglés van <strong>ANTES</strong> del sustantivo: <em>"a <strong>beautiful</strong> girl"</em>, no <em>"a girl beautiful"</em>.</p>
+
+  <div class="theory">
+    <h3>📖 Regla clave – Posición del adjetivo</h3>
+    <p>En inglés el adjetivo <strong>siempre va antes del sustantivo</strong>: <strong>a tall boy, an old house, three red cars.</strong></p>
+    <p>También puede ir después del verbo TO BE: <strong>She is beautiful. The house is old.</strong></p>
+    <div class="notebook-cue">✏️ <strong>Cuaderno:</strong> Copia la tabla de adjetivos. Luego escribe 5 oraciones usando adjetivos que describan a personas de tu familia. Ej: <em>My father is strong and tall.</em></div>
+  </div>
+
+  <div class="card card-accent">
+    <div class="card-head">🎯 Adjectives by Category <span class="pill">haz clic para escuchar</span></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;" id="adjCatBtns"></div>
+    <div class="grid-3" id="adjGrid"></div>
+  </div>
+
+  <div class="card card-accent4">
+    <div class="card-head">📋 Adjective Reference Table</div>
+    <div style="overflow-x:auto;">
+      <table class="adj-table" id="adjTable">
+        <thead><tr>
+          <th>Adjective</th><th>Español</th><th>Example Sentence</th><th>Opposite</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- =========== COMPARATIVES =========== -->
+<div class="section" id="comparatives">
+  <div class="sec-title">📊 Comparatives & Superlatives <span class="pill">COMPARATIVOS</span></div>
+  <p class="sec-sub">Usamos comparativos para comparar dos cosas y superlativos para destacar el extremo dentro de un grupo.</p>
+
+  <div class="grid-2">
+    <div class="theory">
+      <h3>📐 Regla de formación</h3>
+      <p><strong>Adjetivos cortos (1 sílaba):</strong> añade <strong>-er / -est</strong><br>
+         tall → taller → the tallest</p>
+      <p><strong>Adjetivos largos (2+ sílabas):</strong> usa <strong>more / the most</strong><br>
+         beautiful → more beautiful → the most beautiful</p>
+      <p><strong>Irregulares:</strong> good→better→best · bad→worse→worst · far→farther→farthest</p>
+      <div class="notebook-cue">✏️ <strong>Cuaderno:</strong> Copia la tabla de comparativos y escribe 6 oraciones comparando cosas de tu entorno.</div>
+    </div>
+    <div class="theory" style="border-color:rgba(255,209,102,0.3); background:rgba(255,209,102,0.05);">
+      <h3 style="color:var(--accent3);">📝 Estructuras clave</h3>
+      <p><strong>Comparativo:</strong> Subject + verb + <span style="color:var(--accent);">adj + -er</span> + than + noun<br>
+      <em>She is <strong>taller than</strong> her brother.</em></p>
+      <p><strong>Superlativo:</strong> Subject + verb + <span style="color:var(--accent3);">the + adj + -est</span><br>
+      <em>He is <strong>the tallest</strong> in the class.</em></p>
+      <p><strong>As…as:</strong> Subject + verb + <span style="color:var(--accent4);">as + adj + as</span><br>
+      <em>My dog is <strong>as big as</strong> yours.</em></p>
+    </div>
+  </div>
+
+  <div class="card card-accent3">
+    <div class="card-head">📊 Complete Comparison Table</div>
+    <div id="compRows"></div>
+  </div>
+
+  <div class="card card-accent2">
+    <div class="card-head">✏️ Practice: Complete the Sentence</div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:16px;">Escribe la forma correcta del adjetivo (comparativo o superlativo) en cada espacio.</p>
+    <div id="fillPractice"></div>
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="btn btn-g" onclick="checkFill()">✅ Check</button>
+      <button class="btn btn-ghost" onclick="resetFill()">🔄 Reset</button>
+    </div>
+    <div class="feedback-box" id="fillFeedback"></div>
+  </div>
+</div>
+
+<!-- =========== BUILDER =========== -->
+<div class="section" id="builder">
+  <div class="sec-title">🔨 Sentence Builder <span class="pill">CONSTRUCTOR</span></div>
+  <p class="sec-sub">Arrastra (haz clic) las palabras del banco para construir oraciones correctas con adjetivos. ¡El orden importa!</p>
+
+  <div class="theory">
+    <h3>📐 Orden de las palabras en inglés</h3>
+    <p><strong>Oración básica:</strong> Subject + Verb + (Adjective +) Object</p>
+    <p><strong>Con comparativo:</strong> Subject + Verb + Adjective + -er / more + than + Object</p>
+    <div class="notebook-cue">✏️ <strong>Cuaderno:</strong> Construye 3 oraciones con el builder y cópialas en tu cuaderno con su traducción.</div>
+  </div>
+
+  <div class="card card-accent">
+    <div class="card-head">🔨 Build your sentence</div>
+    <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;" id="builderChallenges"></div>
+
+    <label class="write-label">Your sentence:</label>
+    <div class="sentence-display" id="sentDisplay">
+      <span style="color:var(--muted); font-style:italic; font-size:0.85rem;">Click words below to build...</span>
+    </div>
+
+    <label class="write-label" style="margin-top:4px;">Word bank:</label>
+    <div class="word-bank" id="wordBank"></div>
+
+    <div class="builder-actions" style="margin-top:14px;">
+      <button class="btn btn-g" onclick="checkSentence()">✅ Check</button>
+      <button class="btn btn-ghost" onclick="clearSentence()">🗑️ Clear</button>
+      <button class="btn btn-p" onclick="nextChallenge()">➡️ Next Challenge</button>
+    </div>
+    <div class="feedback-box" id="builderFeedback"></div>
+  </div>
+
+  <div class="card card-accent4">
+    <div class="card-head">✍️ Write your own</div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:14px;">Escribe 3 oraciones originales usando adjetivos y comparativos. Usa personajes de tu vida real.</p>
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <div>
+        <label class="write-label">Oración 1 – Afirmativa con adjetivo</label>
+        <input class="input-line" type="text" placeholder="My best friend is very intelligent and funny." id="own1">
+      </div>
+      <div>
+        <label class="write-label">Oración 2 – Comparativa</label>
+        <input class="input-line" type="text" placeholder="My city is more beautiful than the capital." id="own2">
+      </div>
+      <div>
+        <label class="write-label">Oración 3 – Superlativa</label>
+        <input class="input-line" type="text" placeholder="English is the most important subject." id="own3">
+      </div>
+    </div>
+    <button class="btn btn-g" style="margin-top:14px;" onclick="checkOwn()">✅ Verify with AI</button>
+    <div class="ai-result" id="ownResult"></div>
+  </div>
+</div>
+
+<!-- =========== WRITING LAB =========== -->
+<div class="section" id="writing">
+  <div class="sec-title">✍️ Writing Lab <span class="pill p2">LABORATORIO DE ESCRITURA</span></div>
+  <p class="sec-sub">Escribe textos completos. La IA revisará tu gramática, uso de adjetivos y coherencia.</p>
+
+  <div class="grid-2">
+    <!-- SELF DESCRIPTION -->
+    <div class="card card-accent">
+      <div class="card-head">👤 Self Description</div>
+      <div class="theory" style="margin-bottom:14px;">
+        <h3>📌 Guía</h3>
+        <p>Escribe un párrafo de <strong>5-8 oraciones</strong> describiéndote a ti mismo. Incluye:</p>
+        <p>• Tu apariencia física (3 adjetivos mínimo)<br>
+           • Tu personalidad (2 adjetivos)<br>
+           • Una comparación con alguien de tu familia</p>
+      </div>
+      <div class="ai-check-wrap">
+        <label class="write-label">Your paragraph:</label>
+        <textarea class="write-pad" id="selfDesc" placeholder="My name is... I am a... year old student. I am tall and..." oninput="countChars('selfDesc','sc1')"></textarea>
+        <span class="char-count" id="sc1">0 chars</span>
+      </div>
+      <button class="btn btn-g" style="margin-top:10px; width:100%;" onclick="aiCheck('selfDesc','selfResult','self description with adjectives and comparatives for a grade 8 Colombian student')">🤖 AI Feedback</button>
+      <div class="ai-result" id="selfResult"></div>
+    </div>
+
+    <!-- PLACE DESCRIPTION -->
+    <div class="card card-accent2">
+      <div class="card-head">🏙️ Place Description</div>
+      <div class="theory" style="margin-bottom:14px; border-color:rgba(255,107,107,0.25); background:rgba(255,107,107,0.05);">
+        <h3 style="color:var(--accent2);">📌 Guía</h3>
+        <p>Describe tu ciudad, barrio o colegio en <strong>5-8 oraciones</strong>. Incluye:</p>
+        <p>• Ubicación y tamaño<br>
+           • 4 adjetivos descriptivos<br>
+           • Una comparación con otro lugar</p>
+      </div>
+      <div class="ai-check-wrap">
+        <label class="write-label">Your paragraph:</label>
+        <textarea class="write-pad" id="placeDesc" placeholder="My school is located in Neiva. It is a large and modern..." oninput="countChars('placeDesc','sc2')"></textarea>
+        <span class="char-count" id="sc2">0 chars</span>
+      </div>
+      <button class="btn btn-r" style="margin-top:10px; width:100%;" onclick="aiCheck('placeDesc','placeResult','place description using adjectives and comparatives for grade 8')">🤖 AI Feedback</button>
+      <div class="ai-result" id="placeResult"></div>
+    </div>
+  </div>
+
+  <!-- OPINION WRITING -->
+  <div class="card card-accent3">
+    <div class="card-head">💬 Opinion Writing <span class="pill p3">ADVANCED</span></div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:16px;">Escribe tu opinión sobre un tema usando adjetivos de intensidad: <strong>extremely, very, quite, rather, fairly</strong></p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;" id="opinionTopics"></div>
+    <div class="ai-check-wrap">
+      <label class="write-label">Your opinion (6+ sentences):</label>
+      <textarea class="write-pad" id="opinionText" style="min-height:130px;" placeholder="In my opinion, technology is extremely important in modern society. I think it is more useful than..." oninput="countChars('opinionText','sc3')"></textarea>
+      <span class="char-count" id="sc3">0 chars</span>
+    </div>
+    <button class="btn btn-y" style="margin-top:10px;" onclick="aiCheck('opinionText','opinionResult','opinion paragraph with adjectives, comparatives and opinion phrases for grade 8')">🤖 AI Feedback</button>
+    <div class="ai-result" id="opinionResult"></div>
+  </div>
+</div>
+
+<!-- =========== PARAGRAPH TASK =========== -->
+<div class="section" id="paragraph">
+  <div class="sec-title">📝 Paragraph Task <span class="pill p4">CUADERNO</span></div>
+  <p class="sec-sub">Completa los espacios en blanco y luego copia el texto completo en tu cuaderno. Estas actividades evalúan tu comprensión de adjetivos y comparativos.</p>
+
+  <div class="card card-accent4">
+    <div class="card-head">📌 Task 1 – Fill in the Blanks: Adjectives</div>
+    <div class="paragraph-frame">
+      <div class="pf-head">🖊️ Complete the paragraph about a student's life</div>
+      <div class="pf-body">
+        <p class="pf-hint">Escribe el adjetivo correcto en cada espacio. Opciones: <strong>hardworking, difficult, interesting, noisy, comfortable, beautiful, tired, young</strong></p>
+        <p class="para-text" id="paraTask1"></p>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+      <button class="btn btn-g" onclick="checkParaTask(1)">✅ Check Answers</button>
+      <button class="btn btn-ghost" onclick="resetParaTask(1)">🔄 Reset</button>
+    </div>
+    <div class="feedback-box" id="para1Feedback"></div>
+  </div>
+
+  <div class="card card-accent2">
+    <div class="card-head">📌 Task 2 – Fill in the Blanks: Comparatives & Superlatives</div>
+    <div class="paragraph-frame">
+      <div class="pf-head" style="background:rgba(255,107,107,0.08); color:var(--accent2);">🖊️ Complete the paragraph about Colombia</div>
+      <div class="pf-body">
+        <p class="pf-hint">Usa la forma comparativa o superlativa de los adjetivos entre paréntesis.</p>
+        <p class="para-text" id="paraTask2"></p>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+      <button class="btn btn-r" onclick="checkParaTask(2)">✅ Check Answers</button>
+      <button class="btn btn-ghost" onclick="resetParaTask(2)">🔄 Reset</button>
+    </div>
+    <div class="feedback-box" id="para2Feedback"></div>
+  </div>
+
+  <div class="card card-accent3">
+    <div class="card-head">📌 Task 3 – Free Writing: Describe your ideal school</div>
+    <div class="theory" style="border-color:rgba(255,209,102,0.3); background:rgba(255,209,102,0.05);">
+      <h3 style="color:var(--accent3);">📋 Instrucciones para el cuaderno</h3>
+      <p>En tu cuaderno, escribe un párrafo de <strong>8-10 oraciones</strong> describiendo tu colegio ideal usando:</p>
+      <p>• Mínimo <strong>6 adjetivos</strong> diferentes<br>
+         • <strong>2 comparaciones</strong> (comparativo o superlativo)<br>
+         • Conectores: <strong>however, also, in addition, but, because</strong></p>
+    </div>
+    <div class="ai-check-wrap">
+      <label class="write-label">Draft here first, then copy to your notebook:</label>
+      <textarea class="write-pad" id="idealSchool" style="min-height:150px;" placeholder="My ideal school would be a large and modern building. It would be more comfortable than..." oninput="countChars('idealSchool','sc4')"></textarea>
+      <span class="char-count" id="sc4">0 chars</span>
+    </div>
+    <button class="btn btn-y" style="margin-top:10px;" onclick="aiCheck('idealSchool','schoolResult','description of ideal school using adjectives and comparatives grade 8 Colombian English learner')">🤖 AI Feedback</button>
+    <div class="ai-result" id="schoolResult"></div>
+  </div>
+</div>
+
+<!-- =========== QUIZ =========== -->
+<div class="section" id="quiz">
+  <div class="sec-title">🏆 Challenge <span class="pill">EVALUACIÓN</span></div>
+  <p class="sec-sub">Pon a prueba todo lo aprendido. 12 preguntas sobre adjetivos, comparativos y escritura.</p>
+
+  <div class="card card-accent" id="quizCard">
+    <div class="quiz-header">
+      <span class="quiz-counter" id="qCounter">Question 1 / 12</span>
+      <span class="quiz-points" id="qPoints">0 pts</span>
+    </div>
+    <div class="quiz-progress"><div class="quiz-prog-fill" id="qProgFill" style="width:0%"></div></div>
+    <div class="quiz-q-text" id="qText"></div>
+    <div class="quiz-opts" id="qOpts"></div>
+    <div class="feedback-box" id="qFeedback"></div>
+    <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+      <button class="btn btn-p" id="qNextBtn" onclick="nextQ()" style="display:none;">Next ➡️</button>
+    </div>
+  </div>
+
+  <div id="quizEnd" style="display:none;">
+    <div class="card" style="text-align:center; padding:40px 20px;">
+      <div style="font-size:3rem; margin-bottom:16px;" id="quizEndEmoji">🏆</div>
+      <div class="sec-title" style="justify-content:center;" id="quizEndTitle"></div>
+      <p style="color:var(--muted); margin:12px 0 24px;" id="quizEndSub"></p>
+      <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+        <div class="score-ring" id="scoreRing"><span class="score-num" id="scoreNum"></span></div>
+        <div style="text-align:left; display:flex; flex-direction:column; gap:8px; justify-content:center;">
+          <div style="font-size:0.85rem; color:var(--muted);">Correct answers</div>
+          <div style="font-family:var(--font-head); font-size:2rem; color:var(--accent);" id="correctCount"></div>
+          <div style="font-size:0.85rem; color:var(--muted);">XP earned</div>
+          <div style="font-family:var(--font-head); font-size:1.5rem; color:var(--accent3);" id="xpEarned"></div>
+        </div>
+      </div>
+      <button class="btn btn-g" style="margin-top:24px;" onclick="restartQuiz()">🔄 Try Again</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// =============== DATA ===============
+
+const adjCategories = {
+  'Personality': [
+    {e:'😄','en':'Happy','es':'Feliz','ex':'She is a happy girl.','opp':'Sad'},
+    {e:'😢','en':'Sad','es':'Triste','ex':'He looks sad today.','opp':'Happy'},
+    {e:'🧠','en':'Intelligent','es':'Inteligente','ex':'She is an intelligent student.','opp':'Foolish'},
+    {e:'😠','en':'Angry','es':'Enojado','ex':'The teacher is angry.','opp':'Calm'},
+    {e:'😊','en':'Friendly','es':'Amigable','ex':'Carlos is a friendly person.','opp':'Unfriendly'},
+    {e:'💪','en':'Brave','es':'Valiente','ex':'The soldier is brave.','opp':'Cowardly'},
+  ],
+  'Appearance': [
+    {e:'📏','en':'Tall','es':'Alto','ex':'My brother is very tall.','opp':'Short'},
+    {e:'🤏','en':'Short','es':'Bajo','ex':'She is short but fast.','opp':'Tall'},
+    {e:'💛','en':'Blonde','es':'Rubio','ex':'The blonde girl is my cousin.','opp':'Dark'},
+    {e:'🏋️','en':'Strong','es':'Fuerte','ex':'He is strong and athletic.','opp':'Weak'},
+    {e:'🌟','en':'Beautiful','es':'Hermoso/a','ex':'It\'s a beautiful day.','opp':'Ugly'},
+    {e:'👴','en':'Old','es':'Viejo','ex':'My grandfather is old.','opp':'Young'},
+  ],
+  'Size & Quantity': [
+    {e:'🐘','en':'Big','es':'Grande','ex':'That is a big elephant.','opp':'Small'},
+    {e:'🐜','en':'Small','es':'Pequeño','ex':'A small ant climbed the wall.','opp':'Big'},
+    {e:'🏔️','en':'Huge','es':'Enorme','ex':'The mountain is huge.','opp':'Tiny'},
+    {e:'🏠','en':'Narrow','es':'Estrecho','ex':'The corridor is narrow.','opp':'Wide'},
+    {e:'📦','en':'Heavy','es':'Pesado','ex':'The bag is very heavy.','opp':'Light'},
+    {e:'🪶','en':'Light','es':'Liviano','ex':'The feather is light.','opp':'Heavy'},
+  ],
+  'Quality': [
+    {e:'⭐','en':'Excellent','es':'Excelente','ex':'Her work is excellent.','opp':'Poor'},
+    {e:'😩','en':'Difficult','es':'Difícil','ex':'Math is difficult for me.','opp':'Easy'},
+    {e:'😌','en':'Easy','es':'Fácil','ex':'This exercise is easy.','opp':'Difficult'},
+    {e:'💎','en':'Expensive','es':'Costoso','ex':'The phone is expensive.','opp':'Cheap'},
+    {e:'🗑️','en':'Cheap','es':'Barato','ex':'This shirt is cheap.','opp':'Expensive'},
+    {e:'🆕','en':'Modern','es':'Moderno','ex':'The school is modern.','opp':'Old-fashioned'},
+  ]
+};
+
+const comparativeData = [
+  {pos:'tall',comp:'taller',sup:'the tallest',es:'alto',rule:'short'},
+  {pos:'smart',comp:'smarter',sup:'the smartest',es:'inteligente',rule:'short'},
+  {pos:'big',comp:'bigger',sup:'the biggest',es:'grande',rule:'double'},
+  {pos:'happy',comp:'happier',sup:'the happiest',es:'feliz',rule:'y→ier'},
+  {pos:'old',comp:'older',sup:'the oldest',es:'viejo',rule:'short'},
+  {pos:'fast',comp:'faster',sup:'the fastest',es:'rápido',rule:'short'},
+  {pos:'beautiful',comp:'more beautiful',sup:'the most beautiful',es:'hermoso/a',rule:'long'},
+  {pos:'interesting',comp:'more interesting',sup:'the most interesting',es:'interesante',rule:'long'},
+  {pos:'difficult',comp:'more difficult',sup:'the most difficult',es:'difícil',rule:'long'},
+  {pos:'expensive',comp:'more expensive',sup:'the most expensive',es:'costoso/a',rule:'long'},
+  {pos:'good',comp:'better',sup:'the best',es:'bueno',rule:'irregular'},
+  {pos:'bad',comp:'worse',sup:'the worst',es:'malo',rule:'irregular'},
+  {pos:'far',comp:'farther',sup:'the farthest',es:'lejos',rule:'irregular'},
+  {pos:'little',comp:'less',sup:'the least',es:'poco',rule:'irregular'},
+];
+
+const fillExercises = [
+  {sentence:'Colombia is _____ (large) than Ecuador.',answer:'larger',type:'comparative'},
+  {sentence:'The Amazon river is _____ (long) river in South America.',answer:'the longest',type:'superlative'},
+  {sentence:'Bogotá is _____ (cold) than Neiva.',answer:'colder',type:'comparative'},
+  {sentence:'English is _____ (important) subject for my future.',answer:'the most important',type:'superlative'},
+  {sentence:'My mother is _____ (good) cook in the family.',answer:'the best',type:'superlative'},
+  {sentence:'A motorcycle is _____ (fast) than a bicycle.',answer:'faster',type:'comparative'},
+];
+
+const builderChallenges = [
+  {words:['My','sister','is','more','intelligent','than','me','.'],answer:'My sister is more intelligent than me .',label:'Comparative'},
+  {words:['She','is','the','most','beautiful','girl','in','class','.'],answer:'She is the most beautiful girl in class .',label:'Superlative'},
+  {words:['Neiva','is','hotter','than','Bogotá','.'],answer:'Neiva is hotter than Bogotá .',label:'Comparative'},
+  {words:['I','am','not','as','tall','as','my','father','.'],answer:'I am not as tall as my father .',label:'As...as'},
+  {words:['Technology','is','the','most','important','tool','today','.'],answer:'Technology is the most important tool today .',label:'Superlative'},
+  {words:['My','dog','is','bigger','than','your','cat','.'],answer:'My dog is bigger than your cat .',label:'Comparative'},
+];
+
+const paraTask1Data = [
+  {before:'My school life is ', blank:'hardworking', after:'. Every morning I wake up early because I am a '},
+  {before:'', blank:'young', after:' student who loves to learn. Sometimes the homework is '},
+  {before:'', blank:'difficult', after:' but also very '},
+  {before:'', blank:'interesting', after:'. The classroom is quite '},
+  {before:'', blank:'noisy', after:' when we work in groups. However, I feel '},
+  {before:'', blank:'comfortable', after:' in my school. Outside there is a '},
+  {before:'', blank:'beautiful', after:' garden. At the end of the day I feel '},
+  {before:'', blank:'tired', after:' but happy.'},
+];
+
+const paraTask2Data = [
+  {before:'Colombia is one of ', blank:'the most beautiful', after:' (beautiful) countries in the world. '},
+  {before:'Neiva is ', blank:'hotter', after:' (hot) than Bogotá. '},
+  {before:'The Amazon jungle is ', blank:'the largest', after:' (large) forest in Colombia. '},
+  {before:'The coffee from Colombia is ', blank:'better', after:' (good) than coffee from other countries. '},
+  {before:'The Andes mountains are ', blank:'higher', after:' (high) than the hills near my town. '},
+  {before:'For tourists, Colombia is ', blank:'more interesting', after:' (interesting) than many other destinations.'},
+];
+
+const opinionTopicsData = ['Technology & Education','Social Media','Sports vs. Study','Environment','Food & Health','Music & Culture'];
+
+const quizData = [
+  {q:"What is the comparative form of 'beautiful'?",opts:["Beautifuler","More beautiful","Most beautiful","Beautier"],a:1},
+  {q:"Choose the correct sentence:",opts:["She is a girl tall.","She is tall a girl.","She is a tall girl.","Tall she is a girl."],a:2},
+  {q:"Complete: 'Bogotá is _____ than Neiva.' (cold)",opts:["more cold","coldest","colder","the coldest"],a:2},
+  {q:"What is the superlative of 'good'?",opts:["Gooder","The goodest","Better","The best"],a:3},
+  {q:"Which adjective means 'inteligente'?",opts:["Tall","Brave","Intelligent","Heavy"],a:2},
+  {q:"'The Amazon is _____ river in South America.' (long)",opts:["longer","the longest","more long","most longest"],a:1},
+  {q:"Choose the correct structure for 'as...as':",opts:["She is as tall than me.","She is as tall as me.","She is tall as me.","She is more tall as me."],a:1},
+  {q:"What is the comparative of 'bad'?",opts:["Badder","More bad","Worse","Worser"],a:2},
+  {q:"In English, where does the adjective go?",opts:["After the noun","Before the verb","Before the noun","After the sentence"],a:2},
+  {q:"'My father is _____ (strong) man in our family.'",opts:["the stronger","more strong","the most strong","the strongest"],a:3},
+  {q:"Complete: 'I am not _____ tall _____ my brother.' (as...as)",opts:["so / than","as / as","more / than","as / than"],a:1},
+  {q:"Which sentence is grammatically correct?",opts:["She is a beautiful very girl.","She is a very beautiful girl.","She is very a beautiful girl.","Very she is a beautiful girl."],a:1},
+];
+
+// =============== STATE ===============
+let currentCat = 'Personality';
+let builderIdx = 0;
+let builtSentence = [];
+let currentWords = [];
+let quizIdx = 0, quizScore = 0, quizAnswered = false, quizOrder = [];
+let xp = 0;
+
+// =============== RENDER ===============
+
+function renderAdjCategories() {
+  const btns = document.getElementById('adjCatBtns');
+  btns.innerHTML = '';
+  Object.keys(adjCategories).forEach(cat => {
+    const b = document.createElement('button');
+    b.className = 'btn ' + (cat===currentCat ? 'btn-g' : 'btn-ghost');
+    b.textContent = cat;
+    b.onclick = () => { currentCat=cat; renderAdjCategories(); renderAdjGrid(); };
+    btns.appendChild(b);
+  });
+}
+
+function renderAdjGrid() {
+  const g = document.getElementById('adjGrid');
+  g.innerHTML = '';
+  adjCategories[currentCat].forEach(a => {
+    g.innerHTML += `<div class="adj-card" onclick="speak('${a.en}')">
+      <div class="adj-emoji">${a.e}</div>
+      <div class="adj-word">${a.en}</div>
+      <div class="adj-es">${a.es}</div>
+      <div class="adj-ex">"${a.ex}"</div>
+    </div>`;
+  });
+}
+
+function renderAdjTable() {
+  const tb = document.querySelector('#adjTable tbody');
+  const allAdj = Object.values(adjCategories).flat();
+  allAdj.forEach(a => {
+    tb.innerHTML += `<tr>
+      <td class="td-base">${a.en}</td>
+      <td class="td-es">${a.es}</td>
+      <td style="font-size:0.83rem; color:#8899bb; font-style:italic;">${a.ex}</td>
+      <td style="color:var(--accent2); font-weight:600;">${a.opp}</td>
+    </tr>`;
+  });
+}
+
+function renderComparatives() {
+  const c = document.getElementById('compRows');
+  c.innerHTML = '';
+  comparativeData.forEach(r => {
+    const ruleColor = {short:'var(--accent)',long:'var(--accent4)',double:'var(--accent2)','y→ier':'var(--accent3)',irregular:'var(--accent2)'}[r.rule]||'var(--muted)';
+    c.innerHTML += `<div class="comp-row">
+      <div class="comp-cell cc-pos"><div class="tag">Positive</div><div class="val">${r.pos}</div></div>
+      <div class="comp-cell cc-com"><div class="tag">Comparative</div><div class="val">${r.comp}</div></div>
+      <div class="comp-cell cc-sup"><div class="tag">Superlative</div><div class="val">${r.sup}</div></div>
+      <div class="comp-cell cc-es"><div class="tag">Español</div><div class="val">${r.es}</div></div>
+      <div class="comp-cell" style="flex:0.6;"><div class="tag" style="color:${ruleColor};">Rule</div><div class="val" style="color:${ruleColor}; font-size:0.78rem;">${r.rule}</div></div>
+    </div>`;
+  });
+}
+
+function renderFillPractice() {
+  const c = document.getElementById('fillPractice');
+  c.innerHTML = '';
+  fillExercises.forEach((ex,i) => {
+    const parts = ex.sentence.split('_____');
+    c.innerHTML += `<div style="margin-bottom:14px; font-size:0.92rem; line-height:2;">
+      <span style="color:var(--muted); font-weight:700; margin-right:6px;">${i+1}.</span>
+      ${parts[0]}<input class="fill-blank" id="fill${i}" type="text" placeholder="...">${parts[1]}
+      <span style="font-size:0.75rem; color:rgba(255,209,102,0.5); margin-left:6px;">(${ex.type})</span>
+    </div>`;
+  });
+}
+
+function checkFill() {
+  let correct = 0;
+  fillExercises.forEach((ex,i) => {
+    const inp = document.getElementById(`fill${i}`);
+    const val = inp.value.trim().toLowerCase();
+    if(val === ex.answer.toLowerCase()) {
+      inp.style.borderBottomColor = 'var(--good)'; inp.style.color='var(--good)';
+      correct++;
+    } else {
+      inp.style.borderBottomColor = 'var(--bad)'; inp.style.color='var(--bad)';
+      if(val) inp.value = val + ' ✗ → ' + ex.answer;
+    }
+  });
+  const fb = document.getElementById('fillFeedback');
+  fb.className = 'feedback-box show ' + (correct===fillExercises.length?'feedback-ok':correct>=3?'feedback-warn':'feedback-err');
+  fb.textContent = correct===fillExercises.length
+    ? `🎉 Perfect! All ${correct} correct!`
+    : `${correct}/${fillExercises.length} correct. Keep practicing!`;
+  if(correct>0) addXP(correct*5);
+}
+
+function resetFill() {
+  fillExercises.forEach((_,i) => {
+    const inp = document.getElementById(`fill${i}`);
+    inp.value=''; inp.style.borderBottomColor=''; inp.style.color='';
+  });
+  const fb = document.getElementById('fillFeedback');
+  fb.className='feedback-box'; fb.textContent='';
+}
+
+function renderBuilder() {
+  const ch = document.getElementById('builderChallenges');
+  ch.innerHTML = '';
+  builderChallenges.forEach((c,i) => {
+    const b = document.createElement('button');
+    b.className = 'btn ' + (i===builderIdx?'btn-p':'btn-ghost');
+    b.textContent = `#${i+1} ${c.label}`;
+    b.onclick = () => { builderIdx=i; renderBuilder(); loadChallenge(); };
+    ch.appendChild(b);
+  });
+  loadChallenge();
+}
+
+function loadChallenge() {
+  builtSentence = [];
+  const ch = builderChallenges[builderIdx];
+  currentWords = [...ch.words].sort(()=>Math.random()-0.5);
+  const wb = document.getElementById('wordBank');
+  wb.innerHTML = '';
+  currentWords.forEach((w,i) => {
+    const d = document.createElement('div');
+    d.className = 'slot-block ' + getWordType(w);
+    d.textContent = w; d.id = `wb${i}`; d.dataset.idx = i;
+    d.onclick = () => addWord(w, i);
+    wb.appendChild(d);
+  });
+  updateSentDisplay();
+  const fb = document.getElementById('builderFeedback');
+  fb.className='feedback-box'; fb.textContent='';
+}
+
+function getWordType(w) {
+  const adjs = ['more','most','beautiful','intelligent','tall','big','hotter','taller','bigger','as','important','not'];
+  const verbs = ['is','am','are','was','were'];
+  const subs  = ['My','I','She','He','Neiva','Technology','dog','cat'];
+  if(adjs.includes(w)) return 'adj';
+  if(verbs.includes(w)) return 'verb';
+  if(subs.includes(w)) return 'subject';
+  if(['than','as','.','!','?'].includes(w)) return 'adv';
+  return 'noun';
+}
+
+function addWord(word, idx) {
+  const el = document.getElementById(`wb${idx}`);
+  if(el.classList.contains('placed')) return;
+  el.classList.add('placed');
+  builtSentence.push({word, idx});
+  updateSentDisplay();
+}
+
+function updateSentDisplay() {
+  const sd = document.getElementById('sentDisplay');
+  if(builtSentence.length===0) {
+    sd.innerHTML = '<span style="color:var(--muted); font-style:italic; font-size:0.85rem;">Click words below to build...</span>';
+    return;
+  }
+  sd.innerHTML = builtSentence.map(item =>
+    `<span class="sentence-word ${getWordType(item.word)}" onclick="removeWord(${item.idx})" title="Click to remove">${item.word}</span>`
+  ).join('');
+}
+
+function removeWord(idx) {
+  builtSentence = builtSentence.filter(s=>s.idx!==idx);
+  const el = document.getElementById(`wb${idx}`);
+  if(el) el.classList.remove('placed');
+  updateSentDisplay();
+}
+
+function clearSentence() {
+  builtSentence = [];
+  document.querySelectorAll('.slot-block').forEach(el => el.classList.remove('placed'));
+  updateSentDisplay();
+  const fb = document.getElementById('builderFeedback');
+  fb.className='feedback-box'; fb.textContent='';
+}
+
+function checkSentence() {
+  const ans = builderChallenges[builderIdx].answer;
+  const user = builtSentence.map(s=>s.word).join(' ');
+  const fb = document.getElementById('builderFeedback');
+  if(user.toLowerCase() === ans.toLowerCase()) {
+    fb.className='feedback-box show feedback-ok';
+    fb.textContent='🎉 Excellent! Perfect sentence!';
+    addXP(15);
+  } else {
+    fb.className='feedback-box show feedback-err';
+    fb.textContent=`❌ Not quite. Try again! Hint: starts with "${ans.split(' ')[0]}"`;
+  }
+}
+
+function nextChallenge() {
+  builderIdx = (builderIdx+1) % builderChallenges.length;
+  renderBuilder();
+}
+
+function renderParaTasks() {
+  // Task 1
+  const p1 = document.getElementById('paraTask1');
+  let html1 = '';
+  paraTask1Data.forEach((seg,i) => {
+    html1 += seg.before + `<input class="fill-blank" id="pt1_${i}" type="text" placeholder="adjective" data-ans="${seg.blank}">` + seg.after;
+  });
+  p1.innerHTML = html1;
+
+  // Task 2
+  const p2 = document.getElementById('paraTask2');
+  let html2 = '';
+  paraTask2Data.forEach((seg,i) => {
+    html2 += seg.before + `<input class="fill-blank" id="pt2_${i}" type="text" placeholder="form" data-ans="${seg.blank}">` + seg.after;
+  });
+  p2.innerHTML = html2;
+}
+
+function checkParaTask(n) {
+  const data = n===1 ? paraTask1Data : paraTask2Data;
+  let correct = 0;
+  data.forEach((_,i) => {
+    const inp = document.getElementById(`pt${n}_${i}`);
+    if(!inp) return;
+    const val = inp.value.trim().toLowerCase();
+    const ans = inp.dataset.ans.toLowerCase();
+    if(val===ans) { inp.style.borderBottomColor='var(--good)'; inp.style.color='var(--good)'; correct++; }
+    else { inp.style.borderBottomColor='var(--bad)'; inp.style.color='var(--bad)'; }
+  });
+  const fb = document.getElementById(`para${n}Feedback`);
+  const total = data.length;
+  fb.className='feedback-box show ' + (correct===total?'feedback-ok':correct>=total*0.6?'feedback-warn':'feedback-err');
+  fb.textContent = correct===total
+    ? `🎉 Perfect! All ${total} answers correct!`
+    : `✅ ${correct}/${total} correct. Review the incorrect ones.`;
+  if(correct>0) addXP(correct*8);
+}
+
+function resetParaTask(n) {
+  const data = n===1 ? paraTask1Data : paraTask2Data;
+  data.forEach((_,i) => {
+    const inp = document.getElementById(`pt${n}_${i}`);
+    if(inp) { inp.value=''; inp.style.borderBottomColor=''; inp.style.color=''; }
+  });
+  const fb = document.getElementById(`para${n}Feedback`);
+  fb.className='feedback-box'; fb.textContent='';
+}
+
+function renderOpinionTopics() {
+  const c = document.getElementById('opinionTopics');
+  opinionTopicsData.forEach(t => {
+    c.innerHTML += `<button class="btn btn-ghost" onclick="setTopic('${t}',this)">${t}</button>`;
+  });
+}
+
+function setTopic(t, btn) {
+  document.querySelectorAll('#opinionTopics .btn').forEach(b=>{ b.className='btn btn-ghost'; });
+  btn.className = 'btn btn-y';
+  document.getElementById('opinionText').placeholder = `Write your opinion about "${t}" using adjectives and comparatives...`;
+}
+
+// =============== QUIZ ===============
+function initQuiz() {
+  quizIdx=0; quizScore=0; quizAnswered=false;
+  quizOrder = [...Array(quizData.length).keys()].sort(()=>Math.random()-0.5);
+  document.getElementById('quizCard').style.display='block';
+  document.getElementById('quizEnd').style.display='none';
+  loadQ();
+}
+
+function loadQ() {
+  if(quizIdx>=quizOrder.length) { endQuiz(); return; }
+  quizAnswered=false;
+  const q = quizData[quizOrder[quizIdx]];
+  document.getElementById('qCounter').textContent=`Question ${quizIdx+1} / ${quizOrder.length}`;
+  document.getElementById('qPoints').textContent=`${quizScore} pts`;
+  document.getElementById('qProgFill').style.width=`${(quizIdx/quizOrder.length)*100}%`;
+  document.getElementById('qText').textContent=q.q;
+  const opts = document.getElementById('qOpts');
+  opts.innerHTML='';
+  q.opts.forEach((o,i) => {
+    opts.innerHTML+=`<div class="quiz-opt" onclick="answerQ(${i})">${o}</div>`;
+  });
+  const fb=document.getElementById('qFeedback');
+  fb.className='feedback-box'; fb.textContent='';
+  document.getElementById('qNextBtn').style.display='none';
+}
+
+function answerQ(i) {
+  if(quizAnswered) return;
+  quizAnswered=true;
+  const q=quizData[quizOrder[quizIdx]];
+  document.querySelectorAll('.quiz-opt').forEach((o,idx)=>{
+    o.style.pointerEvents='none';
+    if(idx===q.a) o.classList.add('correct');
+    else if(idx===i) o.classList.add('wrong');
+  });
+  const fb=document.getElementById('qFeedback');
+  if(i===q.a) {
+    quizScore+=10;
+    fb.className='feedback-box show feedback-ok';
+    fb.textContent='✅ Correct! Well done.';
+  } else {
+    fb.className='feedback-box show feedback-err';
+    fb.textContent=`❌ The correct answer is: "${q.opts[q.a]}"`;
+  }
+  document.getElementById('qPoints').textContent=`${quizScore} pts`;
+  document.getElementById('qNextBtn').style.display='block';
+}
+
+function nextQ() { quizIdx++; loadQ(); }
+
+function endQuiz() {
+  document.getElementById('quizCard').style.display='none';
+  document.getElementById('quizEnd').style.display='block';
+  const pct=Math.round((quizScore/(quizData.length*10))*100);
+  const emoji=pct>=90?'🏆':pct>=70?'🌟':pct>=50?'👍':'💪';
+  const msg=pct>=90?'Outstanding!':pct>=70?'Great job!':pct>=50?'Good effort!':'Keep practicing!';
+  document.getElementById('quizEndEmoji').textContent=emoji;
+  document.getElementById('quizEndTitle').textContent=msg;
+  document.getElementById('quizEndSub').textContent=`You answered ${Math.round(quizScore/10)} out of ${quizData.length} questions correctly.`;
+  document.getElementById('correctCount').textContent=`${Math.round(quizScore/10)} / ${quizData.length}`;
+  const xpGained=pct;
+  document.getElementById('xpEarned').textContent=`+${xpGained} XP`;
+  document.getElementById('scoreNum').textContent=pct+'%';
+  document.getElementById('scoreRing').style.setProperty('--p',`${pct}%`);
+  addXP(xpGained);
+}
+
+function restartQuiz() { initQuiz(); }
+
+// =============== AI CHECK ===============
+async function aiCheck(inputId, resultId, context) {
+  const text = document.getElementById(inputId).value.trim();
+  if(text.length < 20) {
+    showResult(resultId, '⚠️ Please write at least a few sentences before checking.', 'warn');
+    return;
+  }
+  const el = document.getElementById(resultId);
+  el.className='ai-result show';
+  el.innerHTML='<div class="ai-loading"><span class="spinner"></span>Analyzing your writing...</div>';
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user', content:
+          `You are an English teacher for a Colombian grade 8 student (around 13-14 years old) at Sede Palacio, I.E. San Antonio, Neiva. 
+          The student wrote the following text about "${context}":
+
+          "${text}"
+
+          Give feedback in Spanish (simple, encouraging). Structure your response as:
+          
+          ✅ **Lo que hiciste bien:** (2-3 specific compliments about adjective use, comparatives, or general grammar)
+          
+          📝 **Sugerencias:** (1-2 specific corrections with examples. Show the corrected version)
+          
+          💡 **Tip:** (One practical tip about adjectives or comparatives they can apply next time)
+          
+          Keep it under 200 words. Be warm and encouraging. Focus on adjective usage and sentence structure.`
+        }]
+      })
+    });
+    const data = await resp.json();
+    const txt = data.content.map(b=>b.type==='text'?b.text:'').join('');
+    el.innerHTML = `<div class="ai-result-title">🤖 AI Teacher Feedback</div><div class="ai-result-text">${txt.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>`;
+    addXP(20);
+  } catch(e) {
+    el.innerHTML='<div class="ai-result-text" style="color:var(--accent2);">⚠️ Could not connect to AI. Check your connection and try again.</div>';
+  }
+}
+
+async function checkOwn() {
+  const s1=document.getElementById('own1').value.trim();
+  const s2=document.getElementById('own2').value.trim();
+  const s3=document.getElementById('own3').value.trim();
+  if(!s1||!s2||!s3) {
+    showResult('ownResult','⚠️ Por favor escribe las 3 oraciones antes de verificar.','warn');
+    return;
+  }
+  const el=document.getElementById('ownResult');
+  el.className='ai-result show';
+  el.innerHTML='<div class="ai-loading"><span class="spinner"></span>Checking your sentences...</div>';
+  try {
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:800,
+        messages:[{role:'user',content:
+          `You are an English teacher for a Colombian grade 8 student. Review these 3 sentences:
+          1. Affirmative with adjective: "${s1}"
+          2. Comparative: "${s2}"
+          3. Superlative: "${s3}"
+          
+          For each sentence: mark ✅ if correct or ❌ and show the corrected version. 
+          Then give one overall tip. Reply in Spanish, be brief and encouraging. Max 150 words.`
+        }]
+      })
+    });
+    const data=await resp.json();
+    const txt=data.content.map(b=>b.type==='text'?b.text:'').join('');
+    el.innerHTML=`<div class="ai-result-title">🤖 Corrección</div><div class="ai-result-text">${txt.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>`;
+    addXP(15);
+  } catch(e) {
+    el.innerHTML='<div class="ai-result-text" style="color:var(--accent2);">⚠️ Error de conexión. Intenta de nuevo.</div>';
+  }
+}
+
+function showResult(id, msg, type) {
+  const el=document.getElementById(id);
+  el.className=`ai-result show`;
+  el.innerHTML=`<div class="ai-result-text ${type==='warn'?'':'feedback-'+type}">${msg}</div>`;
+}
+
+// =============== UTILS ===============
+function speak(text) {
+  if('speechSynthesis' in window) {
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US'; u.rate=0.85; speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  showTip(text + ' 🔊');
+}
+
+function showTip(msg) {
+  const t=document.getElementById('tip');
+  t.textContent=msg; t.style.display='block';
+  t.style.left='50%'; t.style.top='90px'; t.style.transform='translateX(-50%)';
+  setTimeout(()=>t.style.display='none',1600);
+}
+
+function countChars(id, cntId) {
+  const len=document.getElementById(id).value.length;
+  document.getElementById(cntId).textContent=len+' chars';
+}
+
+function addXP(n) {
+  xp=Math.min(100, xp+n);
+  document.getElementById('xpFill').style.width=xp+'%';
+  document.getElementById('xpNum').textContent=xp+' / 100';
+}
+
+function goTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  // Close ai results
+  document.querySelectorAll('.ai-result').forEach(r=>r.classList.remove('show'));
+}
+
+// =============== INIT ===============
+renderAdjCategories();
+renderAdjGrid();
+renderAdjTable();
+renderComparatives();
+renderFillPractice();
+renderBuilder();
+renderParaTasks();
+renderOpinionTopics();
+initQuiz();
+</script>
+</body>
+</html>
